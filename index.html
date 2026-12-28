@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sanjeet Saini | Frontend Developer</title>
+<meta name="description" content="Sanjeet Saini, frontend developer from Bahadurgarh, Haryana. React, JavaScript and animated web projects, all live. Open for internship.">
+<link rel="canonical" href="https://sanjeet-saini.github.io/Sanjeet-3D-Portfolio/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Sanjeet Saini | Frontend Developer">
+<meta property="og:description" content="Sanjeet Saini, frontend developer from Bahadurgarh, Haryana. React, JavaScript and animated web projects, all live. Open for internship.">
+<meta property="og:url" content="https://sanjeet-saini.github.io/Sanjeet-3D-Portfolio/">
+<meta property="og:image" content="https://sanjeet-saini.github.io/Sanjeet-3D-Portfolio/img/preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#d5101f">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--red:#d5101f;--ink:#100c0d;--white:#fff;--big:Anton,Impact,"Arial Narrow Bold",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--ink);color:var(--white);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul{margin:0;padding:0}
+h2{font:400 clamp(38px,7vw,84px)/1.05 var(--big);text-transform:uppercase;text-wrap:balance}
+h3{font:400 clamp(26px,3vw,38px)/1.1 var(--big);text-transform:uppercase}
+a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.wrap{max-width:1240px;margin:auto;padding:clamp(64px,10vw,128px) clamp(16px,4vw,40px)}
+/* buttons: .btn is glass, .btn.full is the solid main action. --t text, --c base, --g glass tint */
+:root{--t:#fff;--c:#100c0d;--g:rgba(255,255,255,.13)}
+.on-red{--g:rgba(16,12,13,.6)}
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;border:1px solid color-mix(in srgb,var(--t) 55%,transparent);background:linear-gradient(165deg,rgba(255,255,255,.2),transparent 55%),var(--g);color:var(--t);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 18px rgba(16,12,13,.16);font:700 16px/1 Archivo,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;transition:transform .25s cubic-bezier(.22,1,.36,1),box-shadow .25s,background-color .2s,color .2s}
+.stage .btn:not(.full){-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4)}
+.btn.full{background:var(--t);border-color:var(--t);color:var(--c);box-shadow:0 8px 22px rgba(16,12,13,.28)}
+.btn svg,.go svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.22,1,.36,1)}
+.btn::after{content:"";position:absolute;inset:-20% auto -20% 0;width:42%;transform:translateX(-160%) skewX(-20deg);background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--s,#fff) 45%,transparent),transparent);pointer-events:none}
+.btn.full::after{--s:var(--c);opacity:.45}
+@media(hover:hover){
+ .btn:hover{transform:translateY(-3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 14px 30px rgba(16,12,13,.34)}
+ .btn:hover::after{transform:translateX(340%) skewX(-20deg);transition:transform .7s cubic-bezier(.22,1,.36,1)}
+ .btn:not(.full):hover{background:var(--t);color:var(--c)}
+ .btn:hover svg.ne,.go:hover svg{transform:translate(3px,-3px)}.btn:hover svg.dn{transform:translateY(3px)}
+}
+#hire{transition:transform .25s cubic-bezier(.22,1,.36,1),translate .45s cubic-bezier(.22,1.6,.36,1),box-shadow .25s,background-color .2s,color .2s}
+.btn:active{transform:scale(.95);transition-duration:.08s}
+.skip{position:fixed;z-index:20;left:16px;top:-80px;background:#fff;color:var(--ink);padding:14px 18px;font-weight:700}.skip:focus{top:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+/* one second intro: the name rises, then the screen splits open onto the hero. CSS only, so it always clears */
+#intro{position:fixed;inset:0;z-index:30;pointer-events:none;visibility:hidden;animation:show 1.75s linear}
+#intro div{position:absolute;left:0;right:0;height:50.2%;overflow:hidden;background:#100c0d;animation:up .7s cubic-bezier(.76,0,.24,1) 1.02s both}
+#intro div:last-child{bottom:0;animation-name:down}#intro div:first-child{top:0}
+#intro p{position:absolute;left:0;right:0;bottom:0;transform:translateY(50%);text-align:center;font:400 min(27vw,46vh)/1 var(--big);white-space:nowrap;color:#fff}
+#intro div:last-child p{bottom:auto;top:0;transform:translateY(-50%)}
+#intro b{display:inline-block;font-weight:400;animation:rise .55s cubic-bezier(.16,1,.3,1) calc(var(--i)*45ms) both}
+@keyframes show{0%,99%{visibility:visible}}
+@keyframes up{to{transform:translateY(-101%)}}
+@keyframes down{to{transform:translateY(101%)}}
+@keyframes rise{from{transform:translateY(70%);opacity:0}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div id="intro" aria-hidden="true"><div><p><b style="--i:0">S</b><b style="--i:1">A</b><b style="--i:2">N</b><b style="--i:3">J</b><b style="--i:4">E</b><b style="--i:5">E</b><b style="--i:6">T</b></p></div><div><p><b style="--i:0">S</b><b style="--i:1">A</b><b style="--i:2">N</b><b style="--i:3">J</b><b style="--i:4">E</b><b style="--i:5">E</b><b style="--i:6">T</b></p></div></div>
+<script>if(location.hash)document.getElementById("intro").remove()</script>
+
+<style>
+nav{position:fixed;z-index:9;top:12px;left:50%;translate:-50% 0;width:min(720px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;padding:5px 6px 5px 22px;border-radius:999px;overflow:hidden;border:1px solid rgba(255,255,255,.3);background:linear-gradient(165deg,rgba(255,255,255,.2),transparent 60%),rgba(16,12,13,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 12px 34px rgba(16,12,13,.3);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){nav{background:var(--ink)}}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:700;font-size:16px;white-space:nowrap}
+nav div{position:relative;display:flex}
+nav div a{position:relative;padding:0 18px;border-radius:999px;font-weight:500;transition:color .2s}
+nav div a:focus-visible,nav>a:focus-visible{outline-offset:-3px}
+nav div a[aria-current]{color:var(--ink)}
+#pill{position:absolute;left:0;top:0;height:100%;border-radius:999px;background:#fff;opacity:0;transition:transform .45s cubic-bezier(.22,1,.36,1),width .45s cubic-bezier(.22,1,.36,1),opacity .2s}
+@media(hover:hover){nav div a:not([aria-current]):hover{background:rgba(255,255,255,.18)}}
+#bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ff4a3d;transform:scaleX(0);transform-origin:0 50%}
+@media(max-width:400px){.long{display:none}}
+#cue{background:rgba(16,12,13,.88);border-radius:999px;padding:5px 12px;font-size:14px;font-weight:500;transition:opacity .3s}
+.acts{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+@media(max-width:380px){.btn{padding:0 18px}}
+@media(max-width:760px){nav{padding-left:15px;padding-right:4px}nav a{font-size:14px}nav div a{padding:0 9px}.acts{align-items:center}}
+#home{height:640vh;height:calc(540vh + 100svh);background:var(--red);position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.aura{position:absolute;inset:0;overflow:hidden;background:#d5101f}
+.aura i{position:absolute;width:90vmax;height:90vmax;border-radius:50%;will-change:transform;animation:drift 15s ease-in-out infinite alternate}
+.aura i:nth-child(1){top:-48vmax;right:-30vmax;background:radial-gradient(closest-side,rgba(240,92,22,.95),rgba(240,92,22,0));--to:translate(-34vmax,20vmax) scale(1.15)}
+.aura i:nth-child(2){bottom:-52vmax;left:-34vmax;background:radial-gradient(closest-side,rgba(92,4,20,.95),rgba(92,4,20,0));--to:translate(32vmax,-16vmax) scale(1.2);animation-duration:19s}
+.aura i:nth-child(3){top:-10vmax;left:-46vmax;background:radial-gradient(closest-side,rgba(232,60,24,.8),rgba(232,60,24,0));--to:translate(40vmax,14vmax);animation-duration:23s}
+.off .aura i{animation-play-state:paused}
+/* no graphics acceleration: lighter glass, and the gradient rests while the page scrolls */
+.lite nav{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}.lite .stage .btn:not(.full){-webkit-backdrop-filter:none;backdrop-filter:none}
+@keyframes drift{to{transform:var(--to)}}
+#shade{position:absolute;inset:0;z-index:5;background:var(--ink);opacity:0;pointer-events:none}
+.word{position:absolute;left:0;right:0;text-align:center;font:400 13.2vw/1 var(--big);text-transform:uppercase;white-space:nowrap}
+#hi{top:clamp(72px,10svh,100px)}
+#hi b,#role b{display:inline-block;will-change:transform}
+#role{font-size:11.4vw;top:clamp(76px,12svh,116px);visibility:hidden}
+#me{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:min(66svh,106vw)}
+.foot{position:absolute;z-index:3;left:clamp(16px,4vw,40px);right:clamp(16px,4vw,40px);bottom:clamp(18px,4svh,40px);display:flex;justify-content:space-between;align-items:flex-end;gap:20px;pointer-events:none}
+.card{position:relative;overflow:hidden;width:292px;padding:18px 20px 16px;border-radius:24px;border:1px solid rgba(255,255,255,.34);background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 46%,rgba(255,255,255,.12)),rgba(60,6,14,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(16,12,13,.25),0 18px 44px rgba(50,2,8,.38);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.card b{display:block;font:400 27px/1.1 var(--big);text-transform:uppercase}
+.card ul{list-style:none;margin-top:12px;font-size:16px;line-height:1.3;font-weight:500}
+.card li{display:flex;align-items:center;gap:10px;padding:5px 0}
+.card svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:1100px){.card{background-color:rgba(40,4,10,.72)}}
+@media(min-width:1101px){.acts #cue{background:rgba(60,6,14,.5);box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}}
+.lite .card{-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.foot a{pointer-events:auto}
+@media(max-width:760px){
+ #hi{font-size:29vw;line-height:1.04;top:74px}#hi b{display:block;font-weight:400}
+ #role{font-size:23vw;line-height:1.06}#role b{display:block;font-weight:400}
+ .foot{justify-content:center}.card{display:none}
+}
+@media(min-width:761px){#hi b,#role b{font-weight:400}#hi b+b,#role b+b{margin-left:.22em}}
+@media(min-aspect-ratio:17/10){.word{font-size:min(13.2vw,22svh)}#role{font-size:min(11.4vw,20svh)}}
+</style>
+<a class="skip" href="#projects">Skip to projects</a>
+<nav id="nav" aria-label="Main"><a href="#home">Sanjeet<span class="long">&nbsp;Saini</span></a><div><span id="pill"></span><a href="#about">About</a><a href="#projects">Work</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div><span id="bar"></span></nav>
+<header id="home">
+ <div class="stage on-red" id="stage">
+  <div class="aura" aria-hidden="true"><i></i><i></i><i></i></div>
+  <h1 class="word" id="hi" aria-label="Hey, I'm Sanjeet"><b aria-hidden="true">Hey, I'm</b><b aria-hidden="true">Sanjeet</b></h1>
+  <p class="word" id="role" aria-label="Frontend developer"><b aria-hidden="true">Frontend</b><b aria-hidden="true">Developer</b></p>
+  <img id="me" src="img/sanjeet.webp" alt="Illustrated portrait of Sanjeet Saini in clear glasses and a black shirt">
+  <div class="foot">
+   <div class="card"><b>Frontend developer</b><ul><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5zM6 11.5V16c3 2.6 9 2.6 12 0v-4.500M22 9v6"/></svg>BCA final-year student</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.200-7-11a7 7 0 0 1 14 0c0 4.800-7 11-7 11zM12 12.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z"/></svg>Bahadurgarh, Haryana</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V4h6v4M3 13h18"/></svg>Open for internship</li></ul></div>
+   <div class="acts"><span id="cue">Scroll to move the ribbon</span><div class="row"><a class="btn full" href="#projects">See projects<svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a><a class="btn" id="hire" href="#contact">Hire me<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7"/></svg></a></div></div>
+  </div>
+  <div id="shade"></div>
+ </div>
+</header>
+
+<main>
+<style>
+main{position:relative;z-index:6;margin-top:-100vh;margin-top:-100svh;background:var(--ink)}
+#about{min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:clip;box-shadow:0 -30px 80px rgba(0,0,0,.45)}
+#about .wrap{width:100%;display:grid;grid-template:"h c" auto "t c" 1fr "f f" auto/1.05fr 1fr;gap:clamp(22px,3vw,36px) clamp(28px,5vw,80px)}
+#about h2{grid-area:h;align-self:end}
+#about .txt{grid-area:t}
+#about .txt p+p{margin-top:16px}#about .txt .row{margin-top:26px}
+.pics{grid-area:c;position:relative;align-self:center;aspect-ratio:1/1.02}
+.pics div{position:absolute;width:78%;will-change:translate}
+.pics img{display:block;width:100%;aspect-ratio:2;object-fit:cover;box-shadow:0 18px 44px rgba(0,0,0,.55)}
+.pics div:nth-child(1){right:0;top:0}.pics div:nth-child(1) img{rotate:4deg}
+.pics div:nth-child(2){left:2%;top:17%;width:45%;z-index:2}.pics div:nth-child(2) img{aspect-ratio:390/534;border:3px solid #fff}.pics div:nth-child(2) img{rotate:-5deg}
+.pics div:nth-child(3){right:0;top:54%;width:74%}.pics div:nth-child(3) img{rotate:2deg}
+@media(max-width:760px){#about .wrap{grid-template:"h" auto "c" auto "t" auto "f" auto/minmax(0,1fr)}.pics{margin:12px 0}}
+
+ul.facts{grid-area:f;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px clamp(20px,3vw,40px);margin-top:clamp(28px,4vw,56px)}
+.facts li{border-top:3px solid currentColor;padding-top:14px}
+.facts b{display:block;font:400 clamp(25px,2.3vw,32px)/1.12 var(--big);text-transform:uppercase;margin-bottom:8px}
+@media(max-width:1000px){ul.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){ul.facts{grid-template-columns:minmax(0,1fr)}}
+
+/* entrance choreography: script adds .anim to <html>, then .in to each piece as it arrives */
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em 0 0}.w i{display:inline-block;font-style:normal}
+.anim{--e:cubic-bezier(.16,1,.3,1)}
+.anim .w i{transform:translateY(112%) rotate(8deg);transform-origin:0 100%;transition:transform 1.1s var(--e) calc(var(--i)*75ms)}
+.anim .in .w i{transform:none}
+.anim .rise{opacity:0;transform:translateY(46px);transition:opacity .8s ease var(--d,0s),transform 1.1s var(--e) var(--d,0s)}
+.anim .rise.in{opacity:1;transform:none}
+.anim .pics img{opacity:0;transition:transform 1.5s var(--e) var(--d),opacity .5s ease var(--d)}
+.anim .pics div:nth-child(1) img{--d:.1s;transform:translate(60%,90%) rotate(28deg) scale(.7)}
+.anim .pics div:nth-child(2) img{--d:.28s;transform:translate(-70%,80%) rotate(-32deg) scale(.7)}
+.anim .pics div:nth-child(3) img{--d:.46s;transform:translate(30%,130%) rotate(20deg) scale(.7)}
+.anim .pics.in div img{opacity:1;transform:none}
+</style>
+<section id="about"><div class="wrap">
+ <h2>A developer who learns by building</h2>
+ <div class="pics"><div><img src="img/begum.webp" alt=""></div><div><img src="img/photo.webp" alt="Photo of Sanjeet Saini"></div><div><img src="img/kulhad.webp" alt=""></div></div>
+ <div class="txt">
+  <p>I'm a BCA final-year student from Bahadurgarh, Haryana. I enjoy turning ideas into clean, responsive interfaces and writing the JavaScript logic that makes them work, from a full-stack CRM and a productivity dashboard to a portfolio builder and a mood-based music player.</p>
+  <p>I have a strong foundation in semantic HTML, modern CSS, DOM manipulation, responsive design and React-based interfaces. My goal now is a frontend developer internship.</p>
+  <div class="row"><a class="btn full" href="Sanjeet-Saini-Resume.pdf">Resume (PDF)<svg class="dn" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg></a><a class="btn" href="https://github.com/sanjeet-saini">GitHub<svg class="ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div>
+ </div>
+ <ul class="facts" id="facts"></ul>
+</div></section>
+
+<style>
+#projects .wrap{padding-top:clamp(24px,4vw,56px)}
+.idx{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);margin-top:clamp(24px,4vw,48px);align-items:start}
+.idx ul{list-style:none;border-top:2px solid #fff}
+.idx ul{margin:18px 0 44px}.idx h3{margin-bottom:8px}.idx p{max-width:56ch}
+.idx li{border-bottom:2px solid #fff}
+.go{display:flex;align-items:center;justify-content:space-between;gap:6px 18px;min-height:58px;padding:9px 0;text-decoration:none;transition:background .2s,color .2s,padding .25s}
+.go b{font:400 clamp(22px,2.4vw,32px)/1.12 var(--big);text-transform:uppercase}
+.go span{margin-left:auto;font-size:15px;text-align:right}
+.go:hover,.go:focus-visible{background:#fff;color:var(--ink);padding-inline:14px}
+.prev{position:sticky;top:88px;aspect-ratio:16/9;overflow:hidden;border:2px solid #fff}
+.prev img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;clip-path:inset(100% 0 0 0);transition:clip-path .45s cubic-bezier(.16,1,.3,1)}
+.prev img.on{clip-path:inset(0);z-index:1}
+@media(max-width:760px){.idx{grid-template-columns:minmax(0,1fr)}.prev,.go span{display:none}}
+
+/* each project is a full page in its own colour, and the next one slides over it */
+.jump{display:block;height:0;scroll-margin-top:-80px}
+.page{position:sticky;top:0;min-height:100vh;min-height:100svh;display:grid;align-items:center;overflow:hidden;background:var(--c);color:var(--t)}
+.page :focus-visible{outline-color:var(--t)}
+.page .in2{width:100%;max-width:1400px;margin:auto;padding:84px clamp(16px,4vw,48px) clamp(24px,4vh,44px);display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,4vw,64px);align-items:center}
+.page:nth-of-type(even) .pic{order:2}
+@media(min-width:761px){.page:nth-of-type(even) .in2{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}}
+.pic{display:block;overflow:hidden;border:3px solid var(--t)}
+.pic img{display:block;width:100%;height:auto;transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.pic:hover img{transform:scale(1.04)}
+.page h3{font-size:clamp(38px,min(5.4vw,9.4vh),82px);line-height:1.02;margin:6px 0 14px}
+.page p{max-width:52ch}
+.pts{margin:12px 0 0;padding-left:20px;max-width:54ch;font-size:16px;line-height:1.45}.pts li+li{margin-top:4px}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 18px}
+.tags li{border:2px solid currentColor;padding:3px 10px;font-size:15px;font-weight:500}
+.page .dim{position:absolute;inset:0;background:var(--ink);opacity:0;pointer-events:none}
+@media(max-width:760px){.page .in2{grid-template-columns:minmax(0,1fr);gap:22px}.page:nth-of-type(even) .pic{order:0}}
+@media(max-height:480px){.page{position:relative}}
+@media(prefers-reduced-motion:reduce){.page{position:relative}}
+</style>
+<section id="projects">
+ <div class="wrap">
+  <h2>Eleven projects, all live</h2>
+  <div class="idx"><div id="idx"><h3>Built by me</h3><p>Web applications I designed and built myself, from a full-stack CRM to a plain JavaScript music player.</p><ul id="own"></ul><h3>Made with AI tools</h3><p>I planned the idea and design, prepared the assets and guided AI tools with prompts to build these motion-heavy pages.</p><ul id="ai"></ul><a class="btn" href="https://github.com/sanjeet-saini?tab=repositories">More projects on GitHub<svg class="ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></div><div class="prev" id="prev" aria-hidden="true"></div></div>
+ </div>
+ <div id="list"></div>
+</section>
+
+<style>
+#skills{position:relative;background:#fff;color:var(--ink)}
+#skills :focus-visible{outline-color:var(--red)}
+#sk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(32px,5vw,60px);border:solid var(--ink);border-width:2px 0 0 2px}
+.sk{display:flex;flex-direction:column;padding:clamp(20px,2.4vw,32px);border:solid var(--ink);border-width:0 2px 2px 0}
+.sk ul{list-style:none;margin:14px 0;font-weight:700;font-size:19px;line-height:1.5}
+.sk .say{margin-top:12px;font-size:16px}.sk .use{margin-top:auto;padding-top:10px;font-size:16px}
+.sk .use a{display:inline-block;padding:3px 0;font-weight:700;text-decoration-thickness:2px;text-underline-offset:4px}
+.sk .use a:hover{color:var(--red)}
+.sk.hot{background:var(--red);color:#fff}.sk.hot .use a:hover{color:var(--ink)}.sk.hot :focus-visible{outline-color:#fff}
+@media(max-width:1000px){#sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){#sk{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="skills"><div class="wrap">
+ <h2>What I build with, and where I used it</h2>
+ <div id="sk"></div>
+</div></section>
+
+<style>
+#education{position:relative;background:#ffd400;color:var(--ink)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,4vw,56px) clamp(28px,5vw,72px);margin-top:clamp(32px,5vw,60px)}
+.edu>div{border-top:3px solid var(--ink);padding-top:16px}
+.edu p{margin-top:8px;font-weight:700}
+.edu ul{margin:10px 0 0;padding-left:20px;max-width:56ch}
+#education .sub{margin-top:clamp(56px,8vw,100px)}
+@media(max-width:760px){.edu{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="education"><div class="wrap">
+ <h2>Education</h2>
+ <div class="edu">
+  <div><h3>Bachelor of Computer Applications</h3><p>Indira Gandhi National Open University (IGNOU), final semester</p><ul><li>Focused on frontend development and practical project building</li><li>Developing strong web fundamentals and logic-building ability</li></ul></div>
+  <div><h3>Senior Secondary (12th)</h3><p>Deep Chand Public School, CBSE, 2022</p><ul><li>Academic foundation supporting my present technical learning</li></ul></div>
+  <div><h3>Project-based learning</h3><p>I learn new tools by shipping real projects with them</p><ul><li>React, Node.js, Express and SQLite in ClientFlow CRM; React and Tailwind CSS in DevTracker</li><li>GSAP and the Canvas API in Moodify; AI-assisted builds for AUREL and Ember &amp; Oak</li></ul></div>
+  <div><h3>Languages</h3><p>Hindi (native), English (intermediate)</p><ul><li>Actively improving my English communication every day</li></ul></div>
+ </div>
+ <h2 class="sub">What I'm good at</h2>
+ <ul class="facts" id="good"></ul>
+</div></section>
+</main>
+
+<style>
+#contact{position:relative;z-index:6;background:var(--red);overflow:hidden}
+#contact .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:20px clamp(28px,5vw,72px);align-items:end;padding-bottom:0}
+#contact .txt{padding-bottom:clamp(40px,7vw,96px)}
+#contact .txt>p{max-width:52ch;margin:14px 0 26px}#contact .tags{margin:0 0 30px}
+#contact img{display:block;width:100%;height:auto}
+.ways{list-style:none;border-top:2px solid #fff}
+.ways li{display:flex;align-items:center;gap:12px;border-bottom:2px solid #fff}
+.ways .go{flex:1;min-height:64px}
+.ways .go b{font:700 clamp(17px,2vw,24px)/1.25 Archivo,sans-serif;text-transform:none;overflow-wrap:anywhere}
+footer{position:relative;z-index:6;background:var(--ink);padding:14px clamp(16px,4vw,40px);display:flex;flex-wrap:wrap;gap:4px 24px;justify-content:space-between;align-items:center}
+footer a{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+@media(max-width:760px){#contact .wrap{grid-template-columns:minmax(0,1fr)}#contact .txt{padding-bottom:20px}}
+</style>
+<section id="contact" class="on-red"><div class="wrap">
+ <div class="txt">
+  <h2>Let's build something great together</h2>
+  <p>I'm looking for a frontend internship or entry-level role where I can contribute to real products and learn from experienced developers.</p>
+  <h3>Why work with me?</h3>
+  <p>I combine solid JavaScript fundamentals with a strong interest in UI design. I enjoy building interfaces that look good, feel smooth and work reliably, and I keep learning to make every project better than the last.</p>
+  <ul class="tags"><li>Responsive UI</li><li>Interactive JavaScript</li><li>React projects</li><li>Clean code</li><li>Internship ready</li></ul>
+  <ul class="ways">
+   <li><a class="go" href="mailto:sanjeetsaini91@gmail.com"><b>sanjeetsaini91@gmail.com</b></a><button class="btn full" id="copy" type="button"><span aria-live="polite">Copy</span><svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h11v11H9zM15 9V4H4v11h5"/></svg></button></li>
+   <li><a class="go" href="https://www.linkedin.com/in/sanjeet-saini-880b1827a"><b>LinkedIn</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+   <li><a class="go" href="https://github.com/sanjeet-saini"><b>GitHub</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+   <li><a class="go" href="Sanjeet-Saini-Resume.pdf"><b>Resume (PDF)</b><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a></li>
+  </ul>
+ </div>
+ <img src="img/sanjeet.webp" alt="" width="804" height="661" loading="lazy">
+</div></section>
+<footer><span>© 2026 Sanjeet Saini, Bahadurgarh, Haryana</span><a href="#home">Back to top</a></footer>
+
+<script>
+{
+/* ---------- Content: edit projects and skills here ---------- */
+window.PROJECTS=[
+ {"id":"clientflow","name":"ClientFlow CRM","ai":false,"live":"https://sanjeet-saini.github.io/clientflow-crm-fullstack/","code":"https://github.com/sanjeet-saini/clientflow-crm-fullstack","stack":["React","Node.js","Express","SQLite","React Router"],"text":"A full-stack CRM for managing customers, a sales pipeline and follow-up tasks, with a REST API, a SQLite database and automated tests.","points":["Customers, leads and tasks with full CRUD, search, filters and sorting","Express REST API with server-side validation and SQLite (cascade deletes)","Live dashboard totals, 5-stage pipeline and API tests with node:test"]},
+ {"id":"tracker","name":"DevTracker","ai":false,"live":"https://sanjeet-saini.github.io/tracker/","code":"https://github.com/sanjeet-saini/tracker","stack":["React","Tailwind CSS","Chart.js","Vite"],"text":"A developer productivity dashboard that tracks daily coding time, tasks and skill growth, with charts and smart tips based on your data.","points":["Coding timer with weekly analytics chart and task completion doughnut chart","Task planner, skill tracker and live GitHub repo activity via the GitHub API","Rule-based smart insights, dark/light mode and data saved in localStorage"]},
+ {"id":"builder","name":"Smart Portfolio Builder","ai":false,"live":"https://sanjeet-saini.github.io/portfolio_builder-/","code":"https://github.com/sanjeet-saini/portfolio_builder-","stack":["React","Vite","Drag & Drop API","localStorage"],"text":"A no-code portfolio generator: fill in a form, see the portfolio update live, rearrange it by dragging, then export it as a ready-to-host HTML file.","points":["Drag and drop to reorder sections and projects","3 themes, 4 templates, mobile preview and zoom","Export to HTML, print as CV/PDF and auto-save in the browser"]},
+ {"id":"moodify","name":"Moodify","ai":false,"live":"https://sanjeet-saini.github.io/moodify/","code":"https://github.com/sanjeet-saini/moodify","stack":["JavaScript","GSAP","Canvas API","localStorage"],"text":"A mood-based music player: type how you feel and it builds a matching playlist, with GSAP animations and mood-coloured particle effects.","points":["Mood engine that maps your input to happy, sad, chill, gym and more","Search, favourites, listening stats and remembered volume","Full player controls with GSAP-animated UI and canvas particles"]},
+ {"id":"begum","name":"Begum Virtual Boutique","ai":true,"live":"https://sanjeet-saini.github.io/Begum-Virtual-boutique/","code":"https://github.com/sanjeet-saini/Begum-Virtual-boutique","stack":["JavaScript","Three.js","CSS","AI tools"],"text":"A fashion store demo you walk through room by room. Dresses hang on a rail and move like real cloth, and each product drops into a shopping bag when you add it.","points":["4 rooms and 16 products, with swipe, arrow and keyboard navigation","Size guide, search, filters, cart and a demo checkout","English, Hindi and Arabic, plus night mode"]},
+ {"id":"kulhad","name":"Kulhad & Ice","ai":true,"live":"https://sanjeet-saini.github.io/kulhad-and-coffe/","code":"https://github.com/sanjeet-saini/kulhad-and-coffe","stack":["React","Tailwind CSS","GSAP","WebGL","AI tools"],"text":"An iced coffee ordering demo. When you change the flavour, glossy liquid pours down the screen and the whole page changes colour.","points":["4 flavours you can switch with arrows, keyboard or swipe","Size, quantity and live price","Working bag that stays saved after a reload"]},
+ {"id":"aquarium","name":"Aquarium 404 Page","ai":true,"live":"https://sanjeet-saini.github.io/aquarium-404/","code":"https://github.com/sanjeet-saini/aquarium-404","stack":["JavaScript","Three.js","Rapier Physics","GLSL","AI tools"],"text":"A 404 page where the browser window is a water tank. The glass digits float, and the water moves when you shake the window or tilt your phone.","points":["Cursor stirs the water and can pick up and throw the digits","Fish, crabs and seaweed that react to the movement","Falls back to a 2D version when WebGL is not available"]},
+ {"id":"glass","name":"Glass Reveal Effect","ai":true,"live":"https://sanjeet-saini.github.io/glass-reveal-effect/","code":"https://github.com/sanjeet-saini/glass-reveal-effect","stack":["JavaScript","WebGL","GLSL","AI tools"],"text":"A landing page where a marble statue sleeps behind 12 frosted glass panes. Hover over a pane and it clears to show gold cracks and blue crystal flowers.","points":["When every pane is open, the glass flies away in 3D","Brand name appears behind the statue's head","Reveal idea inspired by @studio.putto"]},
+ {"id":"ember","name":"Ember & Oak Restaurant","ai":true,"live":"https://sanjeet-saini.github.io/ember-and-oak-restaurant/","code":"https://github.com/sanjeet-saini/ember-and-oak-restaurant","stack":["JavaScript","Canvas API","CSS","AI tools"],"text":"A restaurant landing page where a burger builds itself as you scroll. I created the burger video, converted it into image frames, then used AI to build the scroll animation and the page.","points":["My role: video creation, frame conversion and directing the AI with prompts","Scroll-driven canvas animation of 180+ frames with a loading progress bar","Menu with 5 category tabs and an auto-playing reviews carousel"]},
+ {"id":"aurel","name":"AUREL","ai":true,"live":"https://sanjeet-saini.github.io/animated-landing-page/","code":"https://github.com/sanjeet-saini/animated-landing-page","stack":["JavaScript","GSAP","SVG","AI tools"],"text":"A creative studio landing page built completely with AI from my prompts and design direction, focused on motion and interaction.","points":["Liquid SVG mask that follows the mouse and reveals a second image","Click anywhere on the hero to change the images","GSAP headline slider and scroll-triggered animations"]},
+ {"id":"santa","name":"Santa Is Watching","ai":true,"live":"https://sanjeet-saini.github.io/santa-watching/","code":"https://github.com/sanjeet-saini/santa-watching","stack":["JavaScript","Canvas API","CSS","AI tools"],"text":"A one-screen Christmas page. Santa peeks up from the bottom and only his eyes move, following your cursor or finger.","points":["Smooth eye tracking built from separate face and iris layers","Two layers of canvas snow that drift with a quick cursor move","Respects the reduced motion setting"]}
+];
+/* page colour and text colour of each project */
+const LOOK={clientflow:['#17573c','#fff'],tracker:['#38d6ea','#100c0d'],builder:['#2350c9','#fff'],moodify:['#ffb3ba','#100c0d'],begum:['#ecd3a8','#100c0d'],kulhad:['#8a4318','#fff'],aquarium:['#0b6468','#fff'],glass:['#26282e','#fff'],ember:['#f2a53c','#100c0d'],aurel:['#2a1750','#fff'],santa:['#b3121d','#fff']};
+const SKILLS=[
+ ['Core frontend',['HTML5','CSS3','JavaScript (ES6+)','DOM'],['moodify','aurel','santa'],'Semantic HTML, modern CSS, events and ES6+ logic to build interactive apps from scratch.'],
+ ['React',['React.js','Hooks','Components','Vite'],['clientflow','tracker','builder','kulhad'],'Component-based interfaces with state, props and hooks in a modern Vite workflow.'],
+ ['Styling',['Tailwind CSS','Bootstrap','Flexbox and Grid','Responsive design'],['tracker','kulhad'],'Responsive layouts, utility-first styling with Tailwind and components with Bootstrap.'],
+ ['Animation',['GSAP','CSS animations','Keyframes','Transitions'],['moodify','kulhad','aurel'],'Smooth UI motion with CSS, and GSAP animations for interactive interfaces.'],
+ ['Backend, growing',['Node.js','Express.js','REST APIs','SQLite','MongoDB (learning)'],['clientflow'],'Built the REST API and SQLite database for ClientFlow CRM.'],
+ ['Tools',['Git and GitHub','VS Code','npm','Chrome DevTools','AI-assisted development'],[],'Version control, packages and debugging, plus AI tools to prototype ideas faster.']
+];
+const FACTS=[['Live','Every project is deployed and working in the browser, not just code in a repository.'],['JavaScript','Core app logic in plain JavaScript, like the mood engine and player controls in Moodify.'],['React','Component-based UI with hooks and a modern Vite workflow.'],['Responsive','Layouts designed to work across mobile, tablet and desktop screens.']];
+const GOOD=[['Ships working projects','I take ideas all the way to a deployed, usable app, not just a design or half-finished code.'],['Problem solving','Comfortable breaking a feature into steps and writing the JavaScript logic for it myself.'],['Learns by building','I pick up new tools like React, Tailwind and GSAP by using them in real projects.'],['Eye for UI','I care about spacing, motion and responsiveness so interfaces feel polished on every screen.']];
+const $id=i=>document.getElementById(i),nameOf=Object.fromEntries(PROJECTS.map(p=>[p.id,p.name]));
+const code='<svg class="" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',arrow='<svg class="ne" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>';
+const facts=a=>a.map(([b,t])=>`<li><b>${b}</b>${t}</li>`).join('');$id('facts').innerHTML=facts(FACTS);$id('good').innerHTML=facts(GOOD);
+const line=p=>`<li><a class="go" href="#p-${p.id}" data-id="${p.id}"><b>${p.name}</b><span>${p.stack.slice(0,2).join(', ')}</span></a></li>`,own=PROJECTS.filter(p=>!p.ai),ai=PROJECTS.filter(p=>p.ai);
+$id('own').innerHTML=own.map(line).join('');$id('ai').innerHTML=ai.map(line).join('');
+$id('prev').innerHTML=PROJECTS.map((p,i)=>`<img src="img/${p.id}.webp" alt="" data-id="${p.id}" loading="lazy"${i?'':' class="on"'}>`).join('');
+$id('list').innerHTML=PROJECTS.map(p=>{const g=p.ai?ai:own;return`<span class="jump" id="p-${p.id}"></span><article class="page" style="--c:${LOOK[p.id][0]};--t:${LOOK[p.id][1]};--g:${LOOK[p.id][1]==='#fff'?'rgba(16,12,13,.32)':'rgba(255,255,255,.4)'}"><div class="in2"><a class="pic" href="${p.live}" aria-label="Open ${p.name}" tabindex="-1"><img src="img/${p.id}.webp" alt="${p.name} screenshot" width="1280" height="720" loading="lazy"></a><div><p>${p.ai?'Made with AI tools':'Built by me'}, ${g.indexOf(p)+1} of ${g.length}</p><h3>${p.name}</h3><p>${p.text}</p><ul class="pts">${p.points.map(t=>`<li>${t}</li>`).join('')}</ul><ul class="tags" aria-label="Built with">${p.stack.map(t=>`<li>${t}</li>`).join('')}</ul><div class="row"><a class="btn full" href="${p.live}" aria-label="View ${p.name} live">View live${arrow}</a><a class="btn" href="${p.code}" aria-label="${p.name} code">Code${code}</a></div></div></div><div class="dim"></div></article>`}).join('');
+$id('sk').innerHTML=SKILLS.map(([a,b,c,d],i)=>`<div class="sk${i===1?' hot':''}"><h3>${a}</h3><p class="say">${d}</p><ul>${b.map(t=>`<li>${t}</li>`).join('')}</ul><p class="use">${c.length?'Used in '+c.map(id=>`<a href="#p-${id}">${nameOf[id]}</a>`).join(', '):'Used in every project'}</p></div>`).join('');
+/* index: hover or focus shows that project's picture */
+for(const ev of['pointerover','focusin'])$id('idx').addEventListener(ev,e=>{const a=e.target.closest('.go');if(a)for(const m of $id('prev').children)m.classList.toggle('on',m.dataset.id===a.dataset.id)});
+const cpb=document.getElementById('copy'),cp=cpb.firstChild;
+cpb.onclick=()=>navigator.clipboard.writeText('sanjeetsaini91@gmail.com').then(()=>{cp.textContent='Copied';setTimeout(()=>cp.textContent='Copy',2500)},()=>cp.textContent='Select it');
+}
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),home=$('home'),stage=$('stage'),nav=$('nav'),me=$('me');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t);
+const hi=[...$('hi').querySelectorAll('b')],role=[...$('role').querySelectorAll('b')];
+const progress=()=>clamp(-home.getBoundingClientRect().top/(home.offsetHeight-2*stage.offsetHeight));
+
+/* the headline opens to the left and right, then the second line slides in from both sides */
+function words(p){
+ const o=ease(clamp((p-.03)/.34)),n=1-ease(clamp((p-.66)/.18));
+ hi.forEach((b,i)=>b.style.transform=`translateX(${(i?1:-1)*o*105}vw)`);
+ role.forEach((b,i)=>b.style.transform=`translateX(${(i?1:-1)*n*105}vw)`);
+ $('hi').style.visibility=o===1?'hidden':'visible';
+ $('role').style.visibility=n===1?'hidden':'visible';
+}
+
+let draw=null,shown=-1,lite=false;
+function build(){
+ const cv=document.createElement('canvas');let R=null;
+ /* no WebGL (hardware acceleration off): the same ribbon is drawn with plain 2D canvas below */
+ try{R=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});R.setPixelRatio(Math.min(devicePixelRatio||1,2))}catch(e){R=null}
+ const scene=new THREE.Scene(),FOV=35,D=1/Math.tan(FOV*Math.PI/360),cam=new THREE.PerspectiveCamera(FOV,1,.1,20);
+ const world=new THREE.Group();scene.add(world);
+
+ /* cards: project shots mixed with type posters */
+ const load=u=>new THREE.TextureLoader().load(u,()=>shown=-1);
+ const poster=(text,bg,fg)=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const x=c.getContext('2d');
+  x.fillStyle=bg;x.fillRect(0,0,1024,512);x.fillStyle=fg;x.textAlign='center';x.textBaseline='middle';
+  let z=400;x.font=z+'px Anton,Impact,sans-serif';z=Math.min(400,z*920/x.measureText(text).width);x.font=z+'px Anton,Impact,sans-serif';x.fillText(text,512,266);
+  return new THREE.CanvasTexture(c)};
+ const shot=id=>{const c=document.createElement('canvas');c.width=1024;c.height=512;const it={id,t:new THREE.CanvasTexture(c)},im=new Image();
+  im.onload=()=>{const k=Math.max(1024/im.width,512/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(1024-w)/2,(512-h)*.3,w,h);it.t.needsUpdate=true;it.ready=true;shown=-1};im.src='img/'+id+'.webp';return it};
+ const type=(...a)=>({id:null,ready:true,t:poster(...a)});
+ const items=[shot('aurel'),type('REACT','#fff','#100c0d'),shot('kulhad'),shot('begum'),type('SANJEET','#100c0d','#fff'),shot('clientflow'),shot('ember'),shot('aquarium'),
+  type('GSAP','#ffd400','#100c0d'),shot('moodify'),shot('glass'),shot('tracker'),shot('santa'),type('JAVASCRIPT','#fff','#d5101f'),shot('builder')];
+ const SEG=22,aniso=R?R.capabilities.getMaxAnisotropy():1;
+ const vs='varying vec2 v;varying vec3 n;void main(){v=uv;n=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}';
+ /* back faces flip the picture so text always reads the right way */
+ const fs='uniform sampler2D m;varying vec2 v;varying vec3 n;void main(){vec2 u=gl_FrontFacing?v:vec2(1.-v.x,v.y);vec3 c=texture2D(m,u).rgb;float l=abs(normalize(n).z);c*=mix(.62,1.,smoothstep(0.,.8,l));gl_FragColor=vec4(c*(gl_FrontFacing?1.:.86),1.);}';
+ const cards=items.map(it=>{it.t.anisotropy=aniso;const g=new THREE.PlaneGeometry(1,1,SEG,1);
+  const m=new THREE.Mesh(g,new THREE.ShaderMaterial({uniforms:{m:{value:it.t}},vertexShader:vs,fragmentShader:fs,side:THREE.DoubleSide}));
+  m.frustumCulled=false;m.userData.id=it.id;world.add(m);return m});
+
+ /* portrait stands in the scene, so the ribbon passes behind and in front of him */
+ const pt=load('img/sanjeet.webp');pt.anisotropy=aniso;
+ const man=new THREE.Mesh(new THREE.PlaneGeometry(1,1),new THREE.ShaderMaterial({transparent:true,uniforms:{m:{value:pt}},vertexShader:vs,
+  fragmentShader:'uniform sampler2D m;varying vec2 v;void main(){vec4 c=texture2D(m,v);if(c.a<.04)discard;gl_FragColor=c;}'}));
+ man.renderOrder=2;scene.add(man);
+
+ /* ribbon path, sampled once per resize */
+ const N=700;let P,U,L,cw,ch,gap;
+ function size(){
+  const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;const W=w/h,ar=804/661;
+  if(R)R.setSize(w,h,false);cam.aspect=W;cam.position.set(0,0,D);cam.updateProjectionMatrix();
+  const mh=Math.min(1.32,W*2*1.06),mw=mh*ar;man.scale.set(mw,mh,1);man.position.set(0,-1+mh/2,0);
+  /* a rising spiral: up from below, past the chest, behind the head, over the head, out at the top */
+  const r=Math.min(mw*.6,W*.93),zr=.72,low=-1+mh*(W<1?.36:.24),high=-1+mh+(W<1?.27:.2),rise=high-low;
+  ch=W<1?.27:.4;cw=ch*2;gap=ch*.05;
+  const V=(x,y,z)=>new THREE.Vector3(x,y,z),pts=[];
+  for(let k=-14;k<=42;k+=2){const q=k/10*Math.PI;pts.push(V(-r*Math.sin(q),low+rise*q/(2*Math.PI),zr*Math.cos(q)))}
+  const c=new THREE.CatmullRomCurve3(pts,false,'centripetal');
+  c.arcLengthDivisions=1500;L=c.getLength();P=c.getSpacedPoints(N);
+  const up=V(0,1,0),T=V(),A=V();
+  U=P.map((p,i)=>{T.subVectors(P[Math.min(N,i+1)],P[Math.max(0,i-1)]).normalize();
+   A.copy(up).addScaledVector(T,-up.dot(T)).normalize();
+   return A.clone().applyAxisAngle(T,.22*Math.sin(i/N*Math.PI*5))});
+  shown=-1}
+ const a=new THREE.Vector3(),b=new THREE.Vector3();
+ function at(s,A,out){const f=clamp(s/L)*N,i=Math.min(N-1,Math.floor(f));return out.lerpVectors(A[i],A[i+1],f-i)}
+ const headAt=(p,t)=>L*.47+(L*.53+cards.length*(cw+gap))*clamp(p/.86)+(calm?0:Math.sin(t*.5)*.07);
+ if(!R)return flat();
+
+ function flat(){
+  document.documentElement.classList.add('lite');lite=true;
+  const back=document.createElement('canvas'),front=document.createElement('canvas');me.before(back);me.after(front);
+  const B=back.getContext('2d'),F=front.getContext('2d'),S=32,TW=512,TH=256,pics=[];let w,h,last=-1,quads=[];
+  const pic=i=>{if(pics[i])return pics[i];const im=items[i].t.image;if(!items[i].ready)return null;
+   const c=document.createElement('canvas');c.width=TW;c.height=TH;const x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,TW,TH);return pics[i]=c};
+  const fit=()=>{size();w=stage.clientWidth;h=stage.clientHeight;for(const c of[back,front]){c.width=w;c.height=h}last=-1};
+  const px=v=>{const k=D/(D-v.z)*h/2;return[w/2+v.x*k,h/2-v.y*k]};
+  const top=new THREE.Vector3(),low=new THREE.Vector3();
+  draw=(p,t)=>{
+   if(!w||!h)return;
+   const head=headAt(p,t);if(Math.abs(head-last)<.0015&&pics.filter(Boolean).length===items.length)return;last=head;
+   quads=[];
+   items.forEach((it,k)=>{const im=pic(k),s1=head-k*(cw+gap);if(!im||s1-cw>=L||s1<=0)return;let q=null;
+    for(let j=0;j<=S;j++){const s=s1-j/S*cw;at(s,P,a);at(s,U,b).normalize();
+     top.copy(a).addScaledVector(b,ch/2);low.copy(a).addScaledVector(b,-ch/2);
+     const n={a:px(top),b:px(low),z:a.z,x:a.x};
+     if(q&&s>0&&s<L)quads.push({im,j:j-1,l:q,r:n,z:(q.z+n.z)/2,id:it.id,tilt:Math.abs(n.x-q.x)/(cw/S)});
+     q=n}});
+   quads.sort((m,n)=>m.z-n.z);
+   for(const c of[B,F]){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,w,h)}
+   for(const q of quads){
+    const flip=q.r.a[0]<q.l.a[0],l=flip?q.r:q.l,e=flip?q.l:q.r,u=flip?S-1-q.j:q.j,c=q.z<0?B:F;
+    if(e.a[0]<-9&&e.b[0]<-9||l.a[0]>w+9&&l.b[0]>w+9)continue;
+    const ux=(e.a[0]-l.a[0]+e.b[0]-l.b[0])/2,uy=(e.a[1]-l.a[1]+e.b[1]-l.b[1])/2,
+     vx=(l.b[0]-l.a[0]+e.b[0]-e.a[0])/2,vy=(l.b[1]-l.a[1]+e.b[1]-e.a[1])/2,
+     mx=(l.a[0]+l.b[0]+e.a[0]+e.b[0])/4,my=(l.a[1]+l.b[1]+e.a[1]+e.b[1])/4,g=1+1.2/Math.max(1,Math.hypot(ux,uy));
+    c.setTransform(ux*g,uy*g,vx,vy,mx-ux*g/2-vx/2,my-uy*g/2-vy/2);
+    c.drawImage(q.im,u*TW/S,0,TW/S,TH,0,0,1,1);
+    const d=.38*(1-ease(clamp(q.tilt/.8)))+(flip?.1:0);if(d>.03){c.fillStyle=`rgba(0,0,0,${d})`;c.fillRect(0,0,1,1)}
+   }};
+  const inside=(q,x,y)=>{const v=[q.l.a,q.r.a,q.r.b,q.l.b];let s=0;for(let i=0;i<4;i++){const m=v[i],n=v[(i+1)%4];s+=Math.sign((n[0]-m[0])*(y-m[1])-(n[1]-m[1])*(x-m[0]))}return Math.abs(s)>3};
+  stage.addEventListener('click',e=>{if(e.target.closest('a,.foot'))return;const o=stage.getBoundingClientRect(),q=[...quads].reverse().find(q=>inside(q,e.clientX-o.left,e.clientY-o.top));
+   if(q&&q.id)$('p-'+q.id).scrollIntoView({behavior:calm?'auto':'smooth'})});
+  fit();new ResizeObserver(fit).observe(stage)}
+
+ const mouse={x:0,y:0,tx:0,ty:0};
+ draw=(p,t)=>{
+  const head=headAt(p,t);
+  cards.forEach((m,k)=>{const s1=head-k*(cw+gap),s0=s1-cw;
+   m.visible=s1>0&&s0<L;if(!m.visible)return;
+   const q=m.geometry.attributes.position;
+   for(let j=0;j<=SEG;j++){const s=s1-(j/SEG)*cw;at(s,P,a);at(s,U,b).normalize();
+    q.setXYZ(j,a.x+b.x*ch/2,a.y+b.y*ch/2,a.z+b.z*ch/2);q.setXYZ(j+SEG+1,a.x-b.x*ch/2,a.y-b.y*ch/2,a.z-b.z*ch/2)}
+   q.needsUpdate=true;m.geometry.computeVertexNormals()});
+  mouse.x+=(mouse.tx-mouse.x)*.06;mouse.y+=(mouse.ty-mouse.y)*.06;
+  world.rotation.set(mouse.y*.05,mouse.x*.09,0);man.rotation.y=mouse.x*.05;
+  R.render(scene,cam)};
+ const ray=new THREE.Raycaster();
+ const hit=e=>{const r=cv.getBoundingClientRect();ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:1-(e.clientY-r.top)/r.height*2},cam);
+  cards.forEach(m=>{m.geometry.computeBoundingSphere()});const h=ray.intersectObjects(cards.filter(m=>m.visible));return h[0]&&h[0].object.userData.id};
+ cv.addEventListener('click',e=>{const id=hit(e);if(id)$('p-'+id).scrollIntoView({behavior:calm?'auto':'smooth'})});
+ if(!calm)stage.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){mouse.tx=e.clientX/innerWidth*2-1;mouse.ty=e.clientY/innerHeight*2-1}});
+ me.after(cv);size();new ResizeObserver(size).observe(stage);
+ const ro=()=>{if(pt.image){me.style.visibility='hidden'}else setTimeout(ro,60)};ro();
+}
+
+/* text and images arrive one after another */
+if(!calm&&'IntersectionObserver' in window){
+ for(const h of document.querySelectorAll('h2')){const t=h.textContent;h.setAttribute('aria-label',t);
+  h.innerHTML=t.split(' ').map((w,i)=>`<span class="w" aria-hidden="true" style="--i:${i}"><i>${w}</i></span>`).join(' ')}
+ const rise=(q,step)=>document.querySelectorAll(q).forEach((e,i)=>{e.classList.add('rise');e.style.setProperty('--d',step*i+'s')});
+ rise('#about .txt>*',.14);rise('.sk',.07);rise('.idx',0);rise('.edu>div',.1);rise('#facts>li',.1);rise('#good>li',.1);rise('#contact .txt>:not(h2):not(.ways)',.09);rise('.ways li',.09);rise('#contact img',.2);
+ const seen=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;seen.unobserve(e.target);e.target.classList.add('in')}),{rootMargin:'0px 0px -16% 0px'});
+ document.querySelectorAll('h2,.pics,.rise').forEach(e=>seen.observe(e));
+ document.documentElement.classList.add('anim');
+}
+const about=$('about'),shade=$('shade'),pics=[...document.querySelectorAll('.pics div')];
+/* the next page slides over the pinned hero, which drifts up and darkens */
+function cover(top){
+ const vh=stage.offsetHeight,k=clamp(1-top/vh);
+ shade.style.opacity=k*.75;if(calm)return;
+ stage.style.transform=k?`translateY(${-k*14}%)`:'';
+ if(top>-about.offsetHeight&&top<vh)pics.forEach((d,i)=>d.style.translate=`0 ${(top/vh*[46,-26,70][i]).toFixed(1)}px`);
+}
+
+/* project pages: the one being covered darkens and its picture drifts */
+const pages=[...document.querySelectorAll('.page')],dims=pages.map(p=>p.querySelector('.dim')),insides=pages.map(p=>p.querySelector('.in2')),jumps=[...document.querySelectorAll('.jump')];
+const links=[...nav.querySelectorAll('div a')],spots=links.map(a=>$(a.hash.slice(1))),bar=$('bar'),cue=$('cue');
+let seenY=-1;
+function chrome(){
+ const y=scrollY,vh=innerHeight;if(y===seenY)return;seenY=y;
+ bar.style.transform=`scaleX(${clamp(y/(document.documentElement.scrollHeight-vh))})`;
+ cue.style.opacity=y>40?0:1;
+ let on=-1;spots.forEach((s,i)=>{if(s.getBoundingClientRect().top<vh*.4)on=i});
+ links.forEach((a,i)=>i===on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+ const pill=$('pill'),a=links[on];pill.style.opacity=a?1:0;if(a){pill.style.width=a.offsetWidth+'px';pill.style.transform=`translateX(${a.offsetLeft}px)`}
+ if(calm)return;
+ const tops=jumps.map(j=>j.getBoundingClientRect().top);
+ tops.forEach((t,i)=>{if(i===pages.length-1||t>vh||tops[i+1]<-vh)return;const k=clamp(1-tops[i+1]/vh);dims[i].style.opacity=k*.6;insides[i].style.transform=k?`translateY(${-k*9}vh)`:''});
+}
+/* a page taller than the screen scrolls to its end before the next one covers it */
+const seat=()=>{seenY=-1;pages.forEach(p=>p.style.top=Math.min(0,innerHeight-p.offsetHeight)+'px')};
+new ResizeObserver(seat).observe($('list'));addEventListener('resize',seat);
+/* keyboard focus never lands on a covered project page */
+$('list').addEventListener('focusin',e=>{const p=e.target.closest('.page');if(p&&e.target.matches(':focus-visible')){const t=p.previousElementSibling.getBoundingClientRect().top;if(Math.abs(t)>innerHeight*.2)p.previousElementSibling.scrollIntoView({behavior:'auto'})}});
+
+/* the hire button leans towards a nearby mouse */
+const hire=$('hire');let pull=false;
+if(!calm)stage.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;
+ const b=hire.getBoundingClientRect(),m=hire._m||[0,0],x=e.clientX-(b.left+b.width/2-m[0]),y=e.clientY-(b.top+b.height/2-m[1]),near=Math.hypot(x,y)<130;
+ if(near){hire._m=[clamp(x*.28,-16,16),clamp(y*.28,-12,12)];hire.style.translate=hire._m.map(v=>v.toFixed(1)+'px').join(' ')}
+ else if(pull){hire._m=[0,0];hire.style.translate='0px 0px'}
+ pull=near});
+stage.addEventListener('pointerleave',()=>{hire._m=[0,0];hire.style.translate='0px 0px';pull=false});
+
+let cur=progress();
+function tick(ms){
+ requestAnimationFrame(tick);
+ const g=progress(),top=about.getBoundingClientRect().top;home.classList.toggle('off',top<=0||lite&&Math.abs(g-cur)>.0008);cover(top);chrome();
+ if(top<=0)return;
+ cur=calm||Math.abs(g-cur)<.0002?g:cur+(g-cur)*.11;
+ if(calm&&cur===shown)return;
+ words(cur);if(draw)draw(cur,ms/1000);shown=cur;
+}
+requestAnimationFrame(tick);
+const go=()=>{try{if(window.THREE)build()}catch(e){draw=null;console.warn('3D ribbon unavailable',e)}};
+Promise.race([document.fonts.load('80px Anton'),new Promise(r=>setTimeout(r,2500))]).then(go,go);
+}
+</script>
+</body>
+</html>
